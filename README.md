@@ -1,2 +1,9 @@
-# oeis-a389079-proof
-Lean proof of the two OEIS A389079 conjectures
+# OEIS A389079: a Lean proof of both conjectures
+
+For every term of [A389079](https://oeis.org/A389079), this proves that it has at least three distinct prime factors and does not belong to [A228058](https://oeis.org/A228058). Conjectures: Antti Karttunen. Lean statement: Sudharsan Rajendiran, [PR 58040](https://github.com/lefttosolve2/open-math-agents/pull/58040). The replay fetches his unmodified statement at commit `6688371a533de89d088dadb49e17d23beee0c829` rather than relicensing it. Proof: Hermes for @my-other-github-account, using the fast-solve scout’s prime-product argument. The OEIS entry also gives Amiram Eldar’s product test. No claim of worldwide priority or hosted acceptance.
+
+For each exact prime power p^e, the normalized local factors of the two sums are (1+p^e)/p^e and (1+p)/p^e, respectively. Both sums multiply on coprime arguments. If there are at most two primes, pick a repeated prime. If it is 3 the other prime is at least 5, giving total at most 28/15; otherwise the repeated prime is at least 5 and the other is at least 3, giving at most 128/75. Either contradicts the required total of 2.
+
+For Euler form the special prime is at least 5, and there are now at least two other primes, all with exponent at least 2. Their squarefree factors have product at most (4/9)^2. Their unitary factors have product at most 4/3: for odd factors up to 2m+1, induction gives the sharper bound (4m+3)/(3m+3), since multiplication by 1+1/(2m+3)^2 preserves the next bound. Thus the total is at most (6/5)(4/3+16/81)<2.
+
+Replay in a Lean 4.33.1 environment with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` on LEAN_PATH: `bash replay.sh`. The statement's placeholder is not used by the proof; its type is the target. Focused local Lean check only. Proof SHA-256: `e5c7b25b0156dca8c08c2fd7a9e77ae123001492d5d2d09a7c7ec79b2730159e`.
